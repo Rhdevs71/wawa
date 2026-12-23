@@ -1,13 +1,4 @@
 import com.wmods.wppenhacer.xposed.features.privacy.AutoBlurPanic
-import com.wmods.wppenhacer.xposed.features.privacy.CustomPrivacy
-import com.wmods.wppenhacer.xposed.features.privacy.DndMode
-import com.wmods.wppenhacer.xposed.features.privacy.FreezeLastSeen
-import com.wmods.wppenhacer.xposed.features.privacy.HideChat
-import com.wmods.wppenhacer.xposed.features.privacy.HideSeen
-import com.wmods.wppenhacer.xposed.features.privacy.LockedChatsEnhancer
-import com.wmods.wppenhacer.xposed.features.privacy.TagMessage
-import com.wmods.wppenhacer.xposed.features.privacy.TypingPrivacy
-import com.wmods.wppenhacer.xposed.features.privacy.ViewOnce
 import com.wmods.wppenhacer.xposed.features.others.UnlockPremium
 import com.wmods.wppenhacer.xposed.features.general.AutoReplyHook
 import com.wmods.wppenhacer.xposed.features.general.ChatTextRepeater

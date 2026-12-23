@@ -1,4 +1,10 @@
 @JvmStatic
+    fun sendMessage(number: String, message: String) {
+        val targetJid = if (number.contains("@")) number else "$number@s.whatsapp.net"
+        sendMessageToJid(targetJid, message)
+    }
+
+    @JvmStatic
     fun sendMessageToJid(userJid: Any?, message: String) {
         if (userJid == null || message.isEmpty()) return
         try {
