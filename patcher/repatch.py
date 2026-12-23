@@ -179,6 +179,28 @@ def patch_wppcore(target_dir, patches_dir):
         log_info("WppCore.kt: sendMessageToJid sudah ada (skip).")
     return True
 
+def patch_others(target_dir):
+    others_path = os.path.join(target_dir, "app", "src", "main", "java", "com", "wmods", "wppenhacer", "xposed", "features", "general", "Others.kt")
+    if not os.path.exists(others_path):
+        return
+    content = read_file(others_path)
+    targets = [
+        (r'^([ \t]*)booleans\[15708\]\s*=\s*true[^\n]*$', r'\1// [AUTO_PATCH_DISABLED] booleans[15708] = true // new text composer (glitch fix)'),
+        (r'^([ \t]*)booleans\[8643\]\s*=\s*true[^\n]*$', r'\1// [AUTO_PATCH_DISABLED] booleans[8643] = true // TextStatusComposerActivityV2 (glitch fix)'),
+        (r'^([ \t]*)booleans\[0x351c\]\s*=\s*true[^\n]*$', r'\1// [AUTO_PATCH_DISABLED] booleans[0x351c] = true // new colors style in Text Composer (glitch fix)'),
+    ]
+    modified = False
+    for pattern, repl in targets:
+        new_content, count = re.subn(pattern, repl, content, flags=re.MULTILINE)
+        if count > 0:
+            content = new_content
+            modified = True
+    if modified:
+        write_file(others_path, content)
+        log_success("Others.kt: Menonaktifkan 3 flag eksperimen Text Status Composer (glitch fix).")
+    else:
+        log_info("Others.kt: Flag eksperimen Text Status Composer sudah aman/nonaktif (skip).")
+
 def patch_feature_catalog(target_dir, patches_dir):
     cat_path = os.path.join(target_dir, "app", "src", "main", "java", "com", "wmods", "wppenhacer", "utils", "FeatureCatalog.kt")
     if not os.path.exists(cat_path):
@@ -527,6 +549,7 @@ def main():
     patch_feature_registry(target_dir, patches_dir)
     patch_wppcore(target_dir, patches_dir)
     patch_unobfuscator(target_dir)
+    patch_others(target_dir)
     patch_feature_catalog(target_dir, patches_dir)
     patch_fragments(target_dir, patches_dir)
     patch_gradle(target_dir)
