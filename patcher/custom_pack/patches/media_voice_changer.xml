@@ -1,0 +1,14 @@
+<rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="voice_changer_enabled"
+            app:summary="@string/voice_changer_sum"
+            app:title="@string/voice_changer_title" />
+
+        <ListPreference
+            app:defaultValue="NONE"
+            app:dependency="voice_changer_enabled"
+            app:entries="@array/voice_changer_entries"
+            app:entryValues="@array/voice_changer_values"
+            app:key="voice_changer_type"
+            app:summary="%s"
+            app:title="@string/voice_changer_type_title" />

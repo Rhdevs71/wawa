@@ -1,0 +1,16 @@
+add(
+            catalog, context, "caller_details_saved_contacts", R.string.caller_details_saved_contacts_title, R.string.caller_details_saved_contacts_sum,
+            category, fragment, null, "caller", "details", "saved", "country", "groups"
+        )
+        add(
+            catalog, context, "anti_screenshot_enabled", R.string.anti_screenshot_title, R.string.anti_screenshot_sum,
+            category, fragment, null, "screenshot", "capture", "allow", "viewonce"
+        )
+        add(
+            catalog, context, "app_switcher_blur_enabled", R.string.app_switcher_blur_title, R.string.app_switcher_blur_sum,
+            category, fragment, null, "switcher", "recents", "blur", "hide", "preview"
+        )
+        add(
+            catalog, context, "auto_blur_panic_enabled", R.string.auto_blur_panic_title, R.string.auto_blur_panic_sum,
+            category, fragment, null, "panic", "blur", "sensor", "shake", "proximity"
+        )

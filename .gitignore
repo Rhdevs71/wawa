@@ -1,0 +1,20 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local secrets / keystores (NEVER commit!)
+*.jks
+*.keystore
+local.properties
+
+# Temporary build / upstream clone folders
+upstream/
+build/
+*.apk

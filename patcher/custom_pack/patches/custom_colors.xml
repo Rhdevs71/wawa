@@ -1,0 +1,15 @@
+<!-- Theme & Layout Colors -->
+    <color name="primary">#00796B</color>
+    <color name="bg_app">#FAFAFA</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_card_elevated">#F1F5F9</color>
+    <color name="border_stroke">#E0E0E0</color>
+    <color name="bottom_nav_bg">#FFFFFF</color>
+    <color name="bottom_nav_item">#757575</color>
+    <color name="primary_container">#E0F2F1</color>
+    <color name="accent_gold">#D97706</color>
+    <color name="accent_gold_container">#FEF3C7</color>
+    <color name="error">#EF4444</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="text_muted">#9E9E9E</color>

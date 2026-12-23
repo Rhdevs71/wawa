@@ -1,0 +1,4 @@
+findPreference<Preference>("call_recording_settings")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), CallRecordingSettingsActivity::class.java))
+            true
+        }

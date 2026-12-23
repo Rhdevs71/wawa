@@ -1,0 +1,66 @@
+@JvmStatic
+    fun sendMessageToJid(userJid: Any?, message: String) {
+        if (userJid == null || message.isEmpty()) return
+        try {
+            val actionUserClass = actionUser
+            var senderMethod = ReflectionUtils.findMethodUsingFilterIfExists(actionUserClass) { method ->
+                val params = method.parameterTypes
+                if (method.parameterCount !in 2..4) return@findMethodUsingFilterIfExists false
+                val hasString = params.contains(String::class.java)
+                val hasJidOrList = params.any { param ->
+                    if (List::class.java.isAssignableFrom(param)) return@any true
+                    val wrapped = FMessageWpp.UserJid(userJid)
+                    val possibleJids = listOfNotNull(wrapped.userJid, wrapped.phoneJid, userJid)
+                    possibleJids.any { j -> param.isAssignableFrom(j.javaClass) }
+                }
+                hasString && hasJidOrList && method.name != "toString"
+            }
+            if (senderMethod == null) {
+                senderMethod = ReflectionUtils.findMethodUsingFilterIfExists(actionUserClass) { method ->
+                    val params = method.parameterTypes
+                    ReflectionUtils.findIndexOfType(params, String::class.java) != -1 &&
+                            (ReflectionUtils.findIndexOfType(params, List::class.java) != -1 ||
+                                    ReflectionUtils.findIndexOfType(params, FMessageWpp.UserJid.TYPE_JID) != -1) &&
+                            method.name != "toString"
+                }
+            }
+            if (senderMethod != null) {
+                val newObject = arrayOfNulls<Any>(senderMethod.parameterCount)
+                for (i in newObject.indices) {
+                    val param = senderMethod.parameterTypes[i]
+                    newObject[i] = ReflectionUtils.getDefaultValue(param)
+                }
+                val indexStr = ReflectionUtils.findIndexOfType(senderMethod.parameterTypes, String::class.java)
+                if (indexStr != -1) {
+                    newObject[indexStr] = message
+                }
+                val indexList = ReflectionUtils.findIndexOfType(senderMethod.parameterTypes, List::class.java)
+                if (indexList != -1) {
+                    val resolvedJid = if (userJid is String) createUserJid(userJid) else userJid
+                    newObject[indexList] = if (resolvedJid != null) listOf(resolvedJid) else emptyList<Any>()
+                }
+                val indexBoolean = ReflectionUtils.findIndexOfType(senderMethod.parameterTypes, Boolean::class.javaPrimitiveType ?: java.lang.Boolean.TYPE)
+                if (indexBoolean != -1) {
+                    newObject[indexBoolean] = false
+                }
+                val indexJid = senderMethod.parameterTypes.indexOfFirst { param ->
+                    val wrapped = FMessageWpp.UserJid(userJid)
+                    val possibleJids = listOfNotNull(wrapped.userJid, wrapped.phoneJid, userJid)
+                    possibleJids.any { j -> param.isAssignableFrom(j.javaClass) }
+                }
+                if (indexJid != -1 && indexJid != indexList) {
+                    val paramType = senderMethod.parameterTypes[indexJid]
+                    val wrapped = FMessageWpp.UserJid(userJid)
+                    val matchingJid = listOfNotNull(wrapped.userJid, wrapped.phoneJid, userJid).firstOrNull { paramType.isAssignableFrom(it.javaClass) }
+                    newObject[indexJid] = matchingJid ?: userJid
+                }
+                senderMethod.invoke(getActionUser(), *newObject)
+            }
+        } catch (e: Exception) {
+            Utils.showToast("Error in sending message: ${e.message}", Toast.LENGTH_SHORT)
+            YukiLog.log(e)
+        }
+    }
+
+    @JvmStatic
+    fun getActionUserClass(): Class<*>? = actionUser

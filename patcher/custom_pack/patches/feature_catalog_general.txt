@@ -1,0 +1,10 @@
+add(
+            catalog, context, "auto_reply_enabled", R.string.auto_reply_title,
+            R.string.auto_reply_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
+            general, "conversation", "reply", "auto", "bot", "ai"
+        )
+        add(
+            catalog, context, "open_message_scheduler", R.string.message_scheduler_title,
+            R.string.message_scheduler_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
+            general, "conversation", "scheduler", "timer", "schedule", "automation"
+        )

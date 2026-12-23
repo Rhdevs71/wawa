@@ -1,0 +1,15 @@
+add(
+            catalog, context, "status_video_splitter_enabled", R.string.status_video_splitter_title,
+            R.string.status_video_splitter_sum, category, fragment, null,
+            "status", "video", "splitter", "cut", "30s"
+        )
+        add(
+            catalog, context, "voice_changer_enabled", R.string.voice_changer_title,
+            R.string.voice_changer_sum, category, fragment, null,
+            "voice", "changer", "pitch", "audio", "mic"
+        )
+        add(
+            catalog, context, "media_cleaner_enabled", R.string.media_cleaner_title,
+            R.string.media_cleaner_sum, category, fragment, null,
+            "cleaner", "storage", "cleanup", "media", "delete"
+        )

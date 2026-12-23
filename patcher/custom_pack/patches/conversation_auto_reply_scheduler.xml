@@ -1,0 +1,58 @@
+<PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/auto_reply_category">
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="auto_reply_enabled"
+            app:summary="@string/auto_reply_sum"
+            app:title="@string/auto_reply_title" />
+
+        <EditTextPreference
+            app:defaultValue=""
+            app:dependency="auto_reply_enabled"
+            app:key="auto_reply_default_text"
+            app:summary="@string/auto_reply_default_text_sum"
+            app:title="@string/auto_reply_default_text_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="auto_reply_enabled"
+            app:key="auto_reply_ai_enabled"
+            app:summary="@string/auto_reply_ai_sum"
+            app:title="@string/auto_reply_ai_title" />
+
+        <ListPreference
+            app:defaultValue="groq"
+            app:dependency="auto_reply_ai_enabled"
+            app:entries="@array/auto_reply_ai_provider_entries"
+            app:entryValues="@array/auto_reply_ai_provider_values"
+            app:key="auto_reply_ai_provider"
+            app:summary="@string/auto_reply_ai_provider_sum"
+            app:title="@string/auto_reply_ai_provider_title" />
+
+        <EditTextPreference
+            app:defaultValue=""
+            app:dependency="auto_reply_ai_enabled"
+            app:key="auto_reply_ai_key"
+            app:summary="@string/auto_reply_ai_key_sum"
+            app:title="@string/auto_reply_ai_key_title" />
+
+        <Preference
+            app:dependency="auto_reply_enabled"
+            app:key="open_auto_reply_rules"
+            app:summary="@string/auto_reply_rules_sum"
+            app:title="@string/auto_reply_rules_title" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/message_scheduler_category">
+
+        <Preference
+            app:key="open_message_scheduler"
+            app:summary="@string/message_scheduler_sum"
+            app:title="@string/message_scheduler_title" />
+
+    </PreferenceCategory>

@@ -1,0 +1,55 @@
+<PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/media_cleaner_category">
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="media_cleaner_enabled"
+            app:summary="@string/media_cleaner_sum"
+            app:title="@string/media_cleaner_title" />
+
+        <ListPreference
+            app:defaultValue="30"
+            app:dependency="media_cleaner_enabled"
+            app:entries="@array/media_cleaner_days_entries"
+            app:entryValues="@array/media_cleaner_days_values"
+            app:key="media_cleaner_days"
+            app:summary="@string/media_cleaner_days_sum"
+            app:title="@string/media_cleaner_days_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:dependency="media_cleaner_enabled"
+            app:key="cleaner_include_voice_notes"
+            app:summary="@string/cleaner_include_voice_notes_sum"
+            app:title="@string/cleaner_include_voice_notes" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="media_cleaner_enabled"
+            app:key="cleaner_include_videos"
+            app:summary="@string/cleaner_include_videos_sum"
+            app:title="@string/cleaner_include_videos" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="media_cleaner_enabled"
+            app:key="cleaner_include_images"
+            app:summary="@string/cleaner_include_images_sum"
+            app:title="@string/cleaner_include_images" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="media_cleaner_enabled"
+            app:key="cleaner_include_documents"
+            app:summary="@string/cleaner_include_documents_sum"
+            app:title="@string/cleaner_include_documents" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="media_cleaner_enabled"
+            app:key="cleaner_include_audio"
+            app:summary="@string/cleaner_include_audio_sum"
+            app:title="@string/cleaner_include_audio" />
+
+    </PreferenceCategory>

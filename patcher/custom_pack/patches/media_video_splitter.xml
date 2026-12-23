@@ -1,0 +1,14 @@
+<rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:key="status_video_splitter_enabled"
+            app:summary="@string/status_video_splitter_sum"
+            app:title="@string/status_video_splitter_title" />
+
+        <ListPreference
+            app:defaultValue="30"
+            app:dependency="status_video_splitter_enabled"
+            app:entries="@array/status_split_duration_entries"
+            app:entryValues="@array/status_split_duration_values"
+            app:key="status_split_duration"
+            app:summary="@string/status_split_duration_sum"
+            app:title="@string/status_split_duration_title" />

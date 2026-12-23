@@ -1,0 +1,78 @@
+<string-array name="auto_blur_panic_trigger_entries">
+        <item>@string/trigger_both</item>
+        <item>@string/trigger_shake</item>
+        <item>@string/trigger_proximity</item>
+    </string-array>
+    <string-array name="auto_blur_panic_trigger_values">
+        <item>both</item>
+        <item>shake</item>
+        <item>proximity</item>
+    </string-array>
+
+    <string-array name="auto_reply_ai_provider_entries">
+        <item>Groq (Llama 3)</item>
+        <item>Google Gemini</item>
+        <item>OpenRouter</item>
+    </string-array>
+    <string-array name="auto_reply_ai_provider_values">
+        <item>groq</item>
+        <item>gemini</item>
+        <item>openrouter</item>
+    </string-array>
+
+    <string-array name="media_cleaner_days_entries">
+        <item>7 Hari (1 Minggu)</item>
+        <item>14 Hari (2 Minggu)</item>
+        <item>30 Hari (1 Bulan)</item>
+        <item>60 Hari (2 Bulan)</item>
+        <item>90 Hari (3 Bulan)</item>
+    </string-array>
+    <string-array name="media_cleaner_days_values">
+        <item>7</item>
+        <item>14</item>
+        <item>30</item>
+        <item>60</item>
+        <item>90</item>
+    </string-array>
+
+    <!-- Video Call Screen Recorder Modes -->
+    <string-array name="video_call_screen_mode_entries">
+        <item>Mode 1: MediaProjection (Aman &amp; Standar)</item>
+        <item>Mode 2: Silent Hook (Tanpa Ikon)</item>
+        <item>Mode 3: Root Daemon (Super Silent via su)</item>
+    </string-array>
+    <string-array name="video_call_screen_mode_values">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <!-- Status Video Splitter -->
+    <string-array name="status_split_duration_entries">
+        <item>30 detik (Standar WhatsApp)</item>
+        <item>15 detik (Story Pendek)</item>
+        <item>45 detik</item>
+        <item>60 detik</item>
+    </string-array>
+    <string-array name="status_split_duration_values">
+        <item>30</item>
+        <item>15</item>
+        <item>45</item>
+        <item>60</item>
+    </string-array>
+
+    <!-- Voice Changer -->
+    <string-array name="voice_changer_entries">
+        <item>Normal (Nonaktif)</item>
+        <item>Chipmunk (Suara Tupai/Tinggi)</item>
+        <item>Deep Voice (Suara Berat/Bass)</item>
+        <item>Slow (Lambat)</item>
+        <item>Fast (Cepat)</item>
+    </string-array>
+    <string-array name="voice_changer_values">
+        <item>NONE</item>
+        <item>CHIPMUNK</item>
+        <item>DEEP</item>
+        <item>SLOW</item>
+        <item>FAST</item>
+    </string-array>

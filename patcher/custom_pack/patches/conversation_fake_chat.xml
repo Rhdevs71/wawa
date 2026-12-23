@@ -1,0 +1,11 @@
+<rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:key="fake_chat_editor_enabled"
+            app:summary="@string/fake_chat_editor_sum"
+            app:title="@string/fake_chat_editor_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:key="text_repeater_enabled"
+            app:summary="@string/text_repeater_sum"
+            app:title="@string/text_repeater_title" />

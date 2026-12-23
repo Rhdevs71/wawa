@@ -1,0 +1,5 @@
+<rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:key="pref_wa_premium"
+            app:summary="@string/pref_wa_premium_sum"
+            app:title="@string/pref_wa_premium_title" />

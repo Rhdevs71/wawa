@@ -1,0 +1,111 @@
+<activity
+            android:name=".activities.AutoReplyActivity"
+            android:label="@string/auto_reply_title"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
+            android:name=".activities.EditAutoReplyRuleActivity"
+            android:label="@string/ar_title_edit_rule"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.AutoReplyActivity" />
+
+        <activity
+            android:name=".activities.MessageSchedulerActivity"
+            android:label="@string/message_scheduler_title"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
+            android:name=".activities.EditScheduledMessageActivity"
+            android:label="@string/scheduler_add_title"
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".activities.MessageSchedulerActivity" />
+
+        <service
+            android:name=".services.SchedulerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".services.ScreenRecordService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <receiver
+            android:name=".receivers.SchedulerReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.wmods.wppenhacer.TRIGGER_ALARM" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receivers.SchedulerStatusReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.wmods.wppenhacer.SCHEDULED_STATUS" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Universal Scheduler & Automation Suite -->
+        <activity
+            android:name=".activity.SchedulerDashboardActivity"
+            android:label="Jadwal &amp; Otomatisasi"
+            android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+        <activity
+            android:name=".activity.ComposeScheduleActivity"
+            android:label="Buat Jadwal Baru"
+            android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+        <activity
+            android:name=".activity.AutomationCountdownActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleInstance"
+            android:showOnLockScreen="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+        <activity
+            android:name=".activity.ScreenLockConfigActivity"
+            android:label="Bypass Kunci Layar"
+            android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+        <activity
+            android:name=".activity.TroubleshootingActivity"
+            android:label="Pusat Diagnostik &amp; Izin"
+            android:theme="@style/Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+
+        <service
+            android:name=".services.AutoSenderAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <service
+            android:name=".services.AutoReplyService"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".scheduler.UniversalAlarmReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="${applicationId}.TRIGGER_UNIVERSAL_TASK" />
+            </intent-filter>
+        </receiver>

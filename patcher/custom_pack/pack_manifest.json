@@ -1,0 +1,16 @@
+﻿{
+    "Version":  "1.0",
+    "ExportDate":  "2026-11-27 21:17:51",
+    "UpstreamReference":  "C:\\Users\\Administrator\\Downloads\\Compressed\\WaEnhancer-master-update\\WaEnhancer-master",
+    "OverlayFilesCount":  1003,
+    "PatchFiles":  [
+                       "custom_arrays.xml",
+                       "custom_strings_en.xml",
+                       "custom_strings_id.xml",
+                       "feature_catalog_media.txt",
+                       "fragment_privacy_prefs.xml",
+                       "general_fragment_listeners.txt",
+                       "manifest_permissions.xml",
+                       "media_fragment_listeners.txt"
+                   ]
+}

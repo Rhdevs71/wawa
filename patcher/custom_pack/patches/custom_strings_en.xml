@@ -1,0 +1,142 @@
+<!-- Auto Blur Panic -->
+    <string name="trigger_both">Both (Shake &amp; Proximity)</string>
+    <string name="trigger_shake">Shake Device Only</string>
+    <string name="trigger_proximity">Proximity Sensor Only</string>
+    <string name="auto_blur_panic_category">Panic Mode &amp; Privacy Blur</string>
+    <string name="auto_blur_panic_title">Auto Blur (Panic Mode)</string>
+    <string name="auto_blur_panic_sum">Instantly blur and cover chat screen when phone is shaken or proximity sensor is covered</string>
+    <string name="auto_blur_panic_trigger_title">Sensor Trigger</string>
+    <string name="auto_blur_panic_trigger_sum">Select which sensor gesture triggers panic blur mode</string>
+    <string name="auto_blur_panic_mute_title">Auto Mute Media Volume</string>
+    <string name="auto_blur_panic_mute_sum">Automatically silence media volume when panic mode is triggered</string>
+    <string name="panic_blur_title">Panic Mode Active</string>
+    <string name="panic_blur_desc">Chat screen is blurred for privacy.\nTap anywhere to unlock.</string>
+
+    <!-- Unlock Premium -->
+    <string name="pref_wa_premium_title">Unlock Plus &amp; Meta Premium</string>
+    <string name="pref_wa_premium_sum">Unlock WhatsApp Plus and Meta Nova features (custom themes, app icons, pin more chats, premium stickers) and suppress subscription upsells</string>
+
+    <!-- Auto Reply -->
+    <string name="auto_reply_category">Auto Reply &amp; Smart AI Assistant</string>
+    <string name="auto_reply_title">Enable Auto Reply</string>
+    <string name="auto_reply_sum">Automatically reply to incoming messages with custom rules or AI</string>
+    <string name="auto_reply_default_text_title">Default Reply Text</string>
+    <string name="auto_reply_default_text_sum">Message sent when no specific rule matches (supports ||| for random replies)</string>
+    <string name="auto_reply_ai_title">Enable AI Chatbot Reply</string>
+    <string name="auto_reply_ai_sum">Use Large Language Models (LLM) to generate intelligent contextual replies</string>
+    <string name="auto_reply_ai_provider_title">AI Provider</string>
+    <string name="auto_reply_ai_provider_sum">Select AI service provider (Groq, Gemini, OpenRouter)</string>
+    <string name="auto_reply_ai_key_title">AI API Key</string>
+    <string name="auto_reply_ai_key_sum">Enter your API key for Groq, Gemini, or OpenRouter</string>
+
+    <!-- Auto Media Cleaner -->
+    <string name="media_cleaner_category">Auto Media Cleaner</string>
+    <string name="media_cleaner_title">Enable Auto Media Cleaner</string>
+    <string name="media_cleaner_sum">Automatically clean old media files in the background to free up storage space</string>
+    <string name="media_cleaner_days_title">File Retention Period</string>
+    <string name="media_cleaner_days_sum">Delete media files older than the selected duration</string>
+    <string name="cleaner_include_voice_notes">Clean Voice Notes</string>
+    <string name="cleaner_include_voice_notes_sum">Include WhatsApp voice notes (.opus) older than threshold</string>
+    <string name="cleaner_include_videos">Clean Videos</string>
+    <string name="cleaner_include_videos_sum">Include received WhatsApp videos</string>
+    <string name="cleaner_include_images">Clean Images</string>
+    <string name="cleaner_include_images_sum">Include received WhatsApp images</string>
+    <string name="cleaner_include_documents">Clean Documents</string>
+    <string name="cleaner_include_documents_sum">Include downloaded documents</string>
+    <string name="cleaner_include_audio">Clean Audio Files</string>
+    <string name="cleaner_include_audio_sum">Include audio songs and files</string>
+
+    <!-- Auto Reply Rules -->
+    <string name="auto_reply_rules_title">Auto Reply Rules</string>
+    <string name="auto_reply_rules_sum">Manage custom keywords, match conditions, schedules, and responses</string>
+    <string name="ar_rule_enabled">Rule enabled</string>
+    <string name="ar_trigger_pattern">Trigger pattern</string>
+    <string name="ar_text_to_match">Text to match (use * as wildcard)</string>
+    <string name="ar_matching_type">Matching type</string>
+    <string name="ar_ignore_case">Ignore case (UPPER/lower)</string>
+    <string name="ar_scope">Scope</string>
+    <string name="ar_selected_contacts">Selected contacts</string>
+    <string name="ar_select_contacts_btn">Select Contacts</string>
+    <string name="ar_scheduled">Scheduled</string>
+    <string name="ar_apply_schedule">Apply only on schedule</string>
+    <string name="ar_start_time">Start time</string>
+    <string name="ar_end_time">End time</string>
+    <string name="ar_reply_type">Reply type</string>
+    <string name="ar_ai_provider">AI Provider</string>
+    <string name="ar_ai_model">AI Model</string>
+    <string name="ar_reply_text">Reply text (Use ||| to separate multiple/random replies)</string>
+    <string name="ar_save">Save</string>
+    <string name="ar_hint_jid">JID, Username, or ID</string>
+    <string name="ar_hint_custom_model">Enter custom model id</string>
+    <string name="ar_hint_reply_content">Automatic response content</string>
+    <string name="ar_title_edit_rule">Auto Reply Rule</string>
+    <string name="ar_add_rule">Add Rule</string>
+    <string name="ar_no_rules">No auto reply rules configured.</string>
+    <string name="ar_target_app">Target App</string>
+    <string name="ar_select_app">Select App</string>
+    <string name="ar_default_ai_prompt">You are a polite personal assistant replying automatically.</string>
+    <string name="ar_err_reply_required">Reply text or AI prompt is required</string>
+    <string name="ar_err_keyword_required">Keyword or trigger pattern is required</string>
+    <string name="ar_rule_saved">Rule saved</string>
+    <string name="ar_search">Search</string>
+
+    <!-- Message Scheduler -->
+    <string name="message_scheduler_category">Message Scheduler</string>
+    <string name="message_scheduler_title">Scheduled Messages</string>
+    <string name="message_scheduler_sum">Schedule automatic text or media messages to contacts and groups</string>
+    <string name="scheduler_title">Message Scheduler</string>
+    <string name="scheduler_add_title">Schedule Message</string>
+    <string name="scheduler_empty">No scheduled messages found.</string>
+
+    <!-- Video Call Recorder -->
+    <string name="video_call_screen_rec_summary">Record video call screen and audio automatically to Movies folder</string>
+    <string name="video_call_recording_mode">Recording Mode</string>
+
+    <!-- Plus Only 9 Features (waenhancer.net) -->
+    <string name="privacy_modes_title">Privacy Modes</string>
+    <string name="privacy_modes_sum">Schedule a Ghost or DND mode, or switch to one manually</string>
+    <string name="ignore_play_integrity_title">Ignore Play Integrity</string>
+    <string name="ignore_play_integrity_sum">Ignores WhatsApp\'s Play Integrity verification</string>
+    <string name="disable_mark_read_notification_title">Disable mark as read from notification</string>
+    <string name="disable_mark_read_notification_sum">Disable mark as read action from notification (depends on Hide Blue Ticks)</string>
+    <string name="strict_hide_delivered_title">Strict Hide Delivered</string>
+    <string name="strict_hide_delivered_sum">Also blocks retry and error receipts, which can reveal to the sender that the message reached you</string>
+    <string name="receipt_hook_v2_title">Receipt hook V2</string>
+    <string name="receipt_hook_v2_sum">Uses the newer receipt hook (V2) instead of the default one (V1). Enable this only if you are unable to send messages. Restart WhatsApp after changing.</string>
+    <string name="blue_tick_view_once_title">Blue tick button in View Once</string>
+    <string name="blue_tick_view_once_sum">Show a button to mark view once media as viewed</string>
+    <string name="blue_tick_status_title">Blue tick button in Status</string>
+    <string name="blue_tick_status_sum">Show a button to mark status as viewed</string>
+    <string name="show_contact_ip_calls_title">Show contact IP in calls</string>
+    <string name="show_contact_ip_calls_sum">Adds an option to the call menu that shows the IP of the contact and its details (ip-api.com)</string>
+    <string name="caller_details_saved_contacts_title">Caller details for saved contacts</string>
+    <string name="caller_details_saved_contacts_sum">Show the country and common groups on the incoming call screen for saved contacts too</string>
+    <string name="accessibility_service_description">WaEnhancer Automation Service: Used to unlock screen automatically and execute scheduled message delivery on time.</string>
+
+    <!-- Advanced Features (Apahayo & WAEnhancer) -->
+    <string name="anti_screenshot_title">Anti-Screenshot (Allow Capture)</string>
+    <string name="anti_screenshot_sum">Allow screenshots and screen recording on View Once media, profile pictures, and locked chats</string>
+    <string name="app_switcher_blur_title">App Switcher Privacy Blur</string>
+    <string name="app_switcher_blur_sum">Hide WhatsApp screen preview in recent apps switcher to protect chat privacy</string>
+    <string name="status_video_splitter_title">Auto Status Video Splitter</string>
+    <string name="status_video_splitter_sum">Show split button in status video composer to automatically cut videos into 30s clips</string>
+    <string name="status_split_duration_title">Split Duration</string>
+    <string name="status_split_duration_sum">Video segment duration for WhatsApp status</string>
+    <string name="text_repeater_title">Chat Text Repeater</string>
+    <string name="text_repeater_sum">Enable text repeater button in conversation menu to send repeated messages</string>
+    <string name="voice_changer_title">Voice Note Voice Changer</string>
+    <string name="voice_changer_sum">Modify voice pitch and speed when recording voice notes</string>
+    <string name="voice_changer_type_title">Voice Effect</string>
+
+    <!-- Fake Chat Editor -->
+    <string name="fake_chat_editor_title">Fake Chat Editor</string>
+    <string name="fake_chat_editor_sum">Edit message text and timestamp locally in conversations (for mockups, screenshots, and corrections)</string>
+    <string name="fake_chat_editor_action">Edit (Fake Chat)</string>
+    <string name="fake_chat_editor_dialog_title">Fake Chat Editor</string>
+    <string name="fake_chat_edit_time">Change Timestamp</string>
+    <string name="fake_chat_undo">Undo (Original)</string>
+    <string name="fake_chat_save">Save</string>
+    <string name="fake_chat_updated">Message updated locally</string>
+    <string name="fake_chat_restored">Message restored to original</string>
+
+    <!-- Upstream 1.6.7 Features -->

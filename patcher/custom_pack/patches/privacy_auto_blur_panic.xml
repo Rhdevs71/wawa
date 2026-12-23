@@ -1,0 +1,27 @@
+<PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/auto_blur_panic_category">
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="auto_blur_panic_enabled"
+            app:summary="@string/auto_blur_panic_sum"
+            app:title="@string/auto_blur_panic_title" />
+
+        <ListPreference
+            app:defaultValue="both"
+            app:dependency="auto_blur_panic_enabled"
+            app:entries="@array/auto_blur_panic_trigger_entries"
+            app:entryValues="@array/auto_blur_panic_trigger_values"
+            app:key="auto_blur_panic_trigger"
+            app:summary="@string/auto_blur_panic_trigger_sum"
+            app:title="@string/auto_blur_panic_trigger_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:dependency="auto_blur_panic_enabled"
+            app:key="auto_blur_panic_mute"
+            app:summary="@string/auto_blur_panic_mute_sum"
+            app:title="@string/auto_blur_panic_mute_title" />
+
+    </PreferenceCategory>

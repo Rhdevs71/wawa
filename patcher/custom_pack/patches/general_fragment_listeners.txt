@@ -1,0 +1,8 @@
+findPreference<Preference>("open_auto_reply_rules")?.setOnPreferenceClickListener {
+                startActivity(android.content.Intent(requireContext(), com.wmods.wppenhacer.activities.AutoReplyActivity::class.java))
+                true
+            }
+            findPreference<Preference>("open_message_scheduler")?.setOnPreferenceClickListener {
+                startActivity(android.content.Intent(requireContext(), com.wmods.wppenhacer.activity.SchedulerDashboardActivity::class.java))
+                true
+            }

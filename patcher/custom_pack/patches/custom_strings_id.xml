@@ -1,0 +1,93 @@
+<!-- Auto Blur Panic -->
+    <string name="trigger_both">Keduanya (Goyang &amp; Proximity)</string>
+    <string name="trigger_shake">Goyang Perangkat Saja</string>
+    <string name="trigger_proximity">Sensor Jarak (Proximity) Saja</string>
+    <string name="auto_blur_panic_category">Mode Panik &amp; Sensor Privasi</string>
+    <string name="auto_blur_panic_title">Auto Blur (Mode Panik)</string>
+    <string name="auto_blur_panic_sum">Samarkan dan tutupi obrolan secara instan saat ponsel digoyang atau sensor jarak tertutup</string>
+    <string name="auto_blur_panic_trigger_title">Pemicu Sensor</string>
+    <string name="auto_blur_panic_trigger_sum">Pilih sensor mana yang memicu pengaburan layar</string>
+    <string name="auto_blur_panic_mute_title">Otomatis Bisukan Volume</string>
+    <string name="auto_blur_panic_mute_sum">Otomatis membisukan volume media saat mode panik terpicu</string>
+    <string name="panic_blur_title">Mode Panik Aktif</string>
+    <string name="panic_blur_desc">Layar obrolan disamarkan demi privasi.\nKetuk di mana saja untuk membuka.</string>
+
+    <!-- Unlock Premium -->
+    <string name="pref_wa_premium_title">Buka Kunci Plus &amp; Meta Premium</string>
+    <string name="pref_wa_premium_sum">Buka fitur WhatsApp Plus dan Meta Nova (tema kustom, ikon kustom, pin obrolan lebih banyak, stiker premium) dan sembunyikan langganan berbayar</string>
+
+    <!-- Auto Reply -->
+    <string name="auto_reply_category">Balas Otomatis &amp; Asisten Pintar AI</string>
+    <string name="auto_reply_title">Aktifkan Balas Otomatis</string>
+    <string name="auto_reply_sum">Balas pesan masuk secara otomatis menggunakan aturan atau AI</string>
+    <string name="auto_reply_default_text_title">Teks Balasan Default</string>
+    <string name="auto_reply_default_text_sum">Pesan yang dikirim jika tidak ada aturan khusus yang cocok (gunakan ||| untuk opsi acak)</string>
+    <string name="auto_reply_ai_title">Aktifkan Balasan Chatbot AI</string>
+    <string name="auto_reply_ai_sum">Gunakan kecerdasan buatan (LLM) untuk menghasilkan balasan kontekstual otomatis</string>
+    <string name="auto_reply_ai_provider_title">Penyedia AI</string>
+    <string name="auto_reply_ai_provider_sum">Pilih penyedia layanan AI (Groq, Gemini, OpenRouter)</string>
+    <string name="auto_reply_ai_key_title">API Key AI</string>
+    <string name="auto_reply_ai_key_sum">Masukkan API Key untuk Groq, Gemini, atau OpenRouter</string>
+
+    <!-- Auto Media Cleaner -->
+    <string name="media_cleaner_category">Pembersih Media Otomatis</string>
+    <string name="media_cleaner_title">Aktifkan Pembersih Media</string>
+    <string name="media_cleaner_sum">Hapus file media kadaluarsa di latar belakang secara otomatis untuk menghemat ruang</string>
+    <string name="media_cleaner_days_title">Batas Usia File</string>
+    <string name="media_cleaner_days_sum">Hapus file media yang lebih lama dari durasi yang dipilih</string>
+    <string name="cleaner_include_voice_notes">Bersihkan Pesan Suara</string>
+    <string name="cleaner_include_voice_notes_sum">Hapus pesan suara WhatsApp (.opus) yang sudah lama</string>
+    <string name="cleaner_include_videos">Bersihkan Video</string>
+    <string name="cleaner_include_videos_sum">Termasuk file video WhatsApp</string>
+    <string name="cleaner_include_images">Bersihkan Gambar</string>
+    <string name="cleaner_include_images_sum">Termasuk file gambar WhatsApp</string>
+    <string name="cleaner_include_documents">Bersihkan Dokumen</string>
+    <string name="cleaner_include_documents_sum">Termasuk dokumen yang terunduh</string>
+    <string name="cleaner_include_audio">Bersihkan Audio</string>
+    <string name="cleaner_include_audio_sum">Termasuk file audio musik</string>
+
+    <!-- Auto Reply Rules -->
+    <string name="auto_reply_rules_title">Aturan Balas Otomatis</string>
+    <string name="auto_reply_rules_sum">Kelola kata kunci, kondisi pencocokan, jam aktif, dan pesan balasan</string>
+    <string name="ar_rule_enabled">Aturan diaktifkan</string>
+    <string name="ar_trigger_pattern">Pola Pemicu</string>
+    <string name="ar_text_to_match">Teks yang cocok (gunakan * sebagai wildcard)</string>
+    <string name="ar_matching_type">Tipe Pencocokan</string>
+    <string name="ar_ignore_case">Abaikan huruf besar/kecil</string>
+    <string name="ar_scope">Target Kontak</string>
+    <string name="ar_selected_contacts">Kontak terpilih</string>
+    <string name="ar_select_contacts_btn">Pilih Kontak</string>
+    <string name="ar_scheduled">Jadwal Jam Aktif</string>
+    <string name="ar_apply_schedule">Hanya aktif pada jam tertentu</string>
+    <string name="ar_start_time">Jam Mulai</string>
+    <string name="ar_end_time">Jam Berakhir</string>
+    <string name="ar_reply_type">Tipe Balasan</string>
+    <string name="ar_ai_provider">Penyedia AI</string>
+    <string name="ar_ai_model">Model AI</string>
+    <string name="ar_reply_text">Teks Balasan (Gunakan ||| untuk memisahkan balasan acak)</string>
+    <string name="ar_save">Simpan Aturan</string>
+    <string name="ar_hint_jid">JID, Username, atau Nomor</string>
+    <string name="ar_hint_custom_model">Masukkan ID model kustom</string>
+    <string name="ar_hint_reply_content">Isi pesan balasan otomatis</string>
+    <string name="ar_title_edit_rule">Aturan Balas Otomatis</string>
+    <string name="ar_add_rule">Tambah Aturan</string>
+    <string name="ar_no_rules">Belum ada aturan balas otomatis.</string>
+    <string name="ar_target_app">Aplikasi Target</string>
+    <string name="ar_select_app">Pilih Aplikasi</string>
+    <string name="ar_default_ai_prompt">Kamu adalah asisten pribadi yang ramah dan membalas pesan secara otomatis.</string>
+    <string name="ar_err_reply_required">Teks balasan atau prompt AI wajib diisi</string>
+    <string name="ar_err_keyword_required">Kata kunci atau pola pemicu wajib diisi</string>
+    <string name="ar_rule_saved">Aturan berhasil disimpan</string>
+    <string name="ar_search">Cari</string>
+
+    <!-- Message Scheduler -->
+    <string name="message_scheduler_category">Penjadwal Pesan</string>
+    <string name="message_scheduler_title">Pesan Terjadwal</string>
+    <string name="message_scheduler_sum">Jadwalkan pengiriman pesan teks atau media otomatis ke kontak dan grup</string>
+    <string name="scheduler_title">Penjadwal Pesan</string>
+    <string name="scheduler_add_title">Jadwalkan Pesan</string>
+    <string name="scheduler_empty">Tidak ada pesan yang dijadwalkan.</string>
+
+    <!-- Video Call Recorder -->
+    <string name="video_call_screen_rec_summary">Rekam layar dan audio panggilan video otomatis ke folder Movies/WhatsApp Calls</string>
+    <string name="video_call_recording_mode">Mode Perekaman Video Call</string>

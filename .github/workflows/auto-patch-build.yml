@@ -1,0 +1,315 @@
+name: Auto Patch & Build WaEnhancer
+
+on:
+  schedule:
+    # Cek update terbaru WaEnhancer setiap 6 jam
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Sumber pantauan update upstream'
+        required: true
+        default: 'releases'
+        type: choice
+        options:
+          - releases
+          - master
+      ref:
+        description: 'Tag/branch/commit upstream tertentu (opsional, kosongkan untuk terbaru)'
+        required: false
+        type: string
+      flavor:
+        description: 'Varian APK yang dibangun'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - whatsapp
+          - business
+      build_type:
+        description: 'Tipe build (debug lebih aman dari R8 stripping hook refleksi)'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+      force:
+        description: 'Paksa build ulang meskipun tag sudah pernah di-release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-patch-waenhancer
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: Waenhancer-Dev/WaEnhancer
+
+jobs:
+  check-update:
+    name: Check Upstream Update
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+      upstream_ref: ${{ steps.check.outputs.upstream_ref }}
+      release_tag: ${{ steps.check.outputs.release_tag }}
+      upstream_title: ${{ steps.check.outputs.upstream_title }}
+      upstream_url: ${{ steps.check.outputs.upstream_url }}
+      flavor: ${{ steps.check.outputs.flavor }}
+      build_type: ${{ steps.check.outputs.build_type }}
+    steps:
+      - name: Determine upstream version & check if already built
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TRACK: ${{ inputs.track || 'releases' }}
+          INPUT_REF: ${{ inputs.ref || '' }}
+          INPUT_FLAVOR: ${{ inputs.flavor || 'both' }}
+          INPUT_BUILD_TYPE: ${{ inputs.build_type || 'debug' }}
+          INPUT_FORCE: ${{ inputs.force || 'false' }}
+        run: |
+          set -euo pipefail
+
+          echo "flavor=$INPUT_FLAVOR" >> "$GITHUB_OUTPUT"
+          echo "build_type=$INPUT_BUILD_TYPE" >> "$GITHUB_OUTPUT"
+
+          if [ -n "$INPUT_REF" ]; then
+            UPSTREAM_REF="$INPUT_REF"
+            RELEASE_TAG="patched-${INPUT_REF//\//-}"
+            UPSTREAM_TITLE="Custom ref: $INPUT_REF"
+            UPSTREAM_URL="https://github.com/$UPSTREAM_REPO/tree/$INPUT_REF"
+          elif [ "$INPUT_TRACK" = "master" ]; then
+            COMMIT_JSON=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$UPSTREAM_REPO/commits/master")
+            FULL_SHA=$(echo "$COMMIT_JSON" | jq -r '.sha')
+            SHORT_SHA="${FULL_SHA:0:8}"
+            UPSTREAM_REF="$FULL_SHA"
+            RELEASE_TAG="patched-master-$SHORT_SHA"
+            UPSTREAM_TITLE="master @ $SHORT_SHA"
+            UPSTREAM_URL="https://github.com/$UPSTREAM_REPO/commit/$FULL_SHA"
+          else
+            REL_JSON=$(curl -fsSL -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$UPSTREAM_REPO/releases/latest")
+            UPSTREAM_REF=$(echo "$REL_JSON" | jq -r '.tag_name')
+            UPSTREAM_TITLE=$(echo "$REL_JSON" | jq -r '.name // .tag_name')
+            UPSTREAM_URL=$(echo "$REL_JSON" | jq -r '.html_url')
+            if [ -z "$UPSTREAM_REF" ] || [ "$UPSTREAM_REF" = "null" ]; then
+              echo "Gagal membaca tag rilis terbaru dari $UPSTREAM_REPO" >&2
+              exit 1
+            fi
+            RELEASE_TAG="patched-$UPSTREAM_REF"
+          fi
+
+          echo "Upstream ref   : $UPSTREAM_REF"
+          echo "Release tag    : $RELEASE_TAG"
+          echo "upstream_ref=$UPSTREAM_REF" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "upstream_title=$UPSTREAM_TITLE" >> "$GITHUB_OUTPUT"
+          echo "upstream_url=$UPSTREAM_URL" >> "$GITHUB_OUTPUT"
+
+          if [ "$INPUT_FORCE" = "true" ]; then
+            echo "Force rebuild aktif."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/releases/tags/$RELEASE_TAG")
+
+          if [ "$HTTP_CODE" = "200" ]; then
+            echo "Release $RELEASE_TAG sudah ada. Build dilewati."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Update baru terdeteksi! Melanjutkan auto-patch & build."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  patch-and-build:
+    name: Patch & Build APK
+    needs: check-update
+    if: needs.check-update.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout patcher repository
+        uses: actions/checkout@v4
+
+      - name: Clone upstream WaEnhancer with submodules
+        env:
+          UPSTREAM_REF: ${{ needs.check-update.outputs.upstream_ref }}
+        run: |
+          set -euo pipefail
+          if git clone --depth 1 --recurse-submodules --shallow-submodules --branch "$UPSTREAM_REF" \
+            "https://github.com/$UPSTREAM_REPO.git" upstream; then
+            echo "Cloned branch/tag: $UPSTREAM_REF"
+          else
+            echo "Ref bukan branch/tag, mengambil sebagai commit SHA..."
+            rm -rf upstream
+            git init upstream
+            cd upstream
+            git remote add origin "https://github.com/$UPSTREAM_REPO.git"
+            git fetch --depth 1 origin "$UPSTREAM_REF"
+            git checkout FETCH_HEAD
+            git submodule update --init --recursive --depth 1
+            cd ..
+          fi
+
+      - name: Apply custom features auto-repatch
+        run: |
+          set -euo pipefail
+          python3 patcher/repatch.py --target upstream --no-build --skip-local-props
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+          cache-dependency-path: |
+            upstream/**/*.gradle*
+            upstream/**/gradle-wrapper.properties
+            upstream/gradle/libs.versions.toml
+            upstream/**/gradle.properties
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -n "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Configure permanent signing keystore (optional)
+        env:
+          KEY_STORE: ${{ secrets.KEY_STORE }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KEY_STORE" ]; then
+            echo "$KEY_STORE" | base64 --decode > upstream/key.jks
+            {
+              echo ""
+              echo "androidStoreFile=key.jks"
+              echo "androidStorePassword=$KEY_STORE_PASSWORD"
+              echo "androidKeyAlias=$ALIAS"
+              echo "androidKeyPassword=$KEY_PASSWORD"
+            } >> upstream/gradle.properties
+            echo "Keystore permanen diterapkan."
+          else
+            echo "KEY_STORE secret kosong -> menggunakan fallback Android Debug keystore."
+          fi
+
+      - name: Build APK
+        env:
+          FLAVOR: ${{ needs.check-update.outputs.flavor }}
+          BUILD_TYPE: ${{ needs.check-update.outputs.build_type }}
+        run: |
+          set -euo pipefail
+          cd upstream
+          chmod +x gradlew
+
+          TASKS=""
+          EXTRA_ARGS=""
+          TYPE_CAP="Debug"
+          if [ "$BUILD_TYPE" = "release" ]; then
+            TYPE_CAP="Release"
+          else
+            EXTRA_ARGS="-Pminify=false"
+          fi
+
+          if [ "$FLAVOR" = "both" ] || [ "$FLAVOR" = "whatsapp" ]; then
+            TASKS="$TASKS assembleWhatsapp${TYPE_CAP}"
+          fi
+          if [ "$FLAVOR" = "both" ] || [ "$FLAVOR" = "business" ]; then
+            TASKS="$TASKS assembleBusiness${TYPE_CAP}"
+          fi
+
+          echo "Running: ./gradlew $TASKS $EXTRA_ARGS --no-daemon"
+          ./gradlew $TASKS $EXTRA_ARGS --no-daemon
+
+      - name: Collect APKs & build release notes
+        env:
+          UPSTREAM_TITLE: ${{ needs.check-update.outputs.upstream_title }}
+          UPSTREAM_URL: ${{ needs.check-update.outputs.upstream_url }}
+          UPSTREAM_REF: ${{ needs.check-update.outputs.upstream_ref }}
+          BUILD_TYPE: ${{ needs.check-update.outputs.build_type }}
+          HAS_KEYSTORE: ${{ secrets.KEY_STORE != '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          find upstream/app/build/outputs/apk -type f -name "*.apk" -exec cp {} dist/ \;
+          ls -lh dist/
+
+          {
+            echo "## WaEnhancer Custom Auto-Patched"
+            echo ""
+            echo "- **Upstream:** [$UPSTREAM_TITLE]($UPSTREAM_URL)"
+            echo "- **Ref:** \`$UPSTREAM_REF\`"
+            echo "- **Build Type:** \`$BUILD_TYPE\`"
+            if [ "$HAS_KEYSTORE" = "true" ]; then
+              echo "- **Signing:** Custom Keystore Permanen (bisa langsung update di HP)"
+            else
+              echo "- **Signing:** Debug Keystore (atur GitHub Secrets untuk signature permanen)"
+            fi
+            echo ""
+            echo "### Fitur Kustom yang Disuntikkan Otomatis"
+            echo "- Auto Reply & AI Assistant (Groq, Gemini, OpenRouter)"
+            echo "- Universal Message Scheduler Suite"
+            echo "- Fake Chat Editor & Text Repeater"
+            echo "- Auto Blur (Panic Mode), Anti-Screenshot & App Switcher Blur"
+            echo "- Video Call Screen Recorder (3 Mode)"
+            echo "- Voice Changer (Chipmunk, Deep, Slow, Fast)"
+            echo "- Status Video Splitter & Auto Media Cleaner"
+            echo "- Caller Details, Unlock Plus/Premium & Hook Privasi Tambahan"
+            echo ""
+            echo "### Checksum SHA-256"
+            echo '```text'
+            (cd dist && sha256sum *.apk)
+            echo '```'
+            if [ -f upstream/changelog.txt ]; then
+              echo ""
+              echo "### Changelog Upstream"
+              cat upstream/changelog.txt
+            fi
+          } > release_notes.md
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WaEnhancer-Patched-${{ needs.check-update.outputs.release_tag }}
+          path: dist/*.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ needs.check-update.outputs.release_tag }}
+          name: WaEnhancer Patched (${{ needs.check-update.outputs.upstream_ref }})
+          body_path: release_notes.md
+          files: dist/*.apk
+          make_latest: true
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f upstream/key.jks
+
+      - name: Notify via GitHub Issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_REF: ${{ needs.check-update.outputs.upstream_ref }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create \
+            --title "Auto-Patch Gagal untuk WaEnhancer $UPSTREAM_REF" \
+            --body "Build otomatis untuk upstream **$UPSTREAM_REF** gagal. Kemungkinan ada perubahan struktur kode/anchor di WaEnhancer terbaru.\n\nLog lengkap: $RUN_URL" \
+            || true
